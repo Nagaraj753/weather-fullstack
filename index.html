@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Weather Report | Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Login Section -->
+    <div id="login-section" class="auth-wrapper">
+        <div class="login-card">
+            <header class="auth-header">
+                <div class="logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M17.5 19c.7 0 1.2-.6 1.2-1.2V9.5c0-.4-.2-.8-.6-1L12.7 5c-.4-.2-.9-.2-1.3 0L6 8.5c-.4.2-.6.6-.6 1v8.3c0 .6.5 1.2 1.2 1.2h10.9z">
+                        </path>
+                    </svg>
+                </div>
+                <h1>Welcome Back</h1>
+                <p>Login to access weather reports</p>
+            </header>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn-primary">Login Now</button>
+            </form>
+            <p class="auth-footer">Don't have an account? <a href="#">Sign Up</a></p>
+        </div>
+    </div>
+
+    <!-- Weather App Section (Hidden by default) -->
+    <div id="app-section" class="app-wrapper hidden">
+        <div class="top-bar">
+            <div class="live-clock">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span id="current-time">00:00:00</span>
+            </div>
+            <button id="logout-btn" class="logout-link">Logout</button>
+        </div>
+
+        <main class="weather-card">
+            <header class="app-header">
+                <h1>Weather Report</h1>
+                <p>Real-time global weather data</p>
+            </header>
+
+            <div class="search-container">
+                <div class="input-wrapper">
+                    <input type="text" id="city-input" placeholder="Enter city/district name" autocomplete="off">
+                    <div id="suggestions-list" class="suggestions-container hidden"></div>
+                </div>
+                <button id="search-btn" aria-label="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="loading-indicator" class="status-message hidden">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <div id="error-message" class="status-message error hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <p id="error-text">City not found</p>
+            </div>
+
+            <div id="weather-content" class="weather-content hidden">
+                <div class="weather-main">
+                    <div class="weather-icon-wrapper">
+                        <img id="weather-icon" src="" alt="Weather Condition">
+                    </div>
+                    <div class="temperature-container">
+                        <h2 id="temperature">--</h2>
+                        <span class="unit">°C</span>
+                    </div>
+                    <p id="weather-description">--</p>
+
+                    <div class="location-details">
+                        <div class="location-badge">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span id="city-name">District</span>
+                        </div>
+                        <div class="location-path">
+                            <span id="state-name">State</span>, <span id="country-name">Country</span>
+                        </div>
+                        <a id="map-link" href="#" target="_blank" class="map-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                                <line x1="8" y1="2" x2="8" y2="18"></line>
+                                <line x1="16" y1="6" x2="16" y2="22"></line>
+                            </svg>
+                            Explore Location
+                        </a>
+                    </div>
+
+                    <!-- New Interactive Map Container (Clickable) -->
+                    <a id="map-iframe-link" href="#" target="_blank"
+                        style="text-decoration: none; display: block; cursor: pointer;">
+                        <div id="map-container" class="map-wrapper-frame hidden" style="pointer-events: none;">
+                            <iframe id="map-iframe" width="100%" height="100%" frameborder="0" style="border:0"
+                                allowfullscreen></iframe>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="weather-grid">
+                    <div class="grid-item">
+                        <span class="label">Humidity</span>
+                        <div class="value-group">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                            </svg>
+                            <span id="humidity">--%</span>
+                        </div>
+                    </div>
+                    <div class="grid-item">
+                        <span class="label">Wind Speed</span>
+                        <div class="value-group">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M9.59 4.59A5 5 0 1 1 11 14H2"></path>
+                                <path d="M17.57 7.05A7 7 0 1 1 12 20v-2H2"></path>
+                            </svg>
+                            <span id="wind-speed">-- km/h</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer class="app-footer-credit">
+            <p class="developer-credit">Developed by <span>NAGARAJ</span></p>
+            <a href="https://www.instagram.com/_sachin_.2004/" target="_blank" class="instagram-link">
+                <div class="instagram-credit">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                    <span>_sachin_.2004</span>
+                </div>
+            </a>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
